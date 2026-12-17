@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>米米影院_私人影院主题空间_沉浸式观影体验</title>
+<meta name="description" content="米米影院专注私人影院主题空间设计，提供沉浸式观影、家庭影音定制与专属片单服务，为影迷打造舒适私密的观影体验。">
+<meta name="keywords" content="米米影院,私人影院,沉浸式观影,家庭影音,主题影厅">
+<meta name="theme-color" content="#1b2a4a">
+<link rel="canonical" href="https://www.mimicinema.example/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Brand",
+  "name": "米米影院",
+  "description": "米米影院是专注私人影院主题空间与家庭影音定制的品牌，提供沉浸式观影空间、专属片单与影迷社群服务。",
+  "url": "https://www.mimicinema.example/",
+  "slogan": "把影院搬进生活",
+  "foundingDate": "2019",
+  "areaServed": "全国",
+  "sameAs": []
+}
+</script>
+<style>
+  :root{
+    --navy:#1b2a4a;
+    --navy-2:#25395f;
+    --amber:#e8a33d;
+    --amber-soft:#f6d9a8;
+    --teal:#2f6f6b;
+    --ink:#1d2433;
+    --gray:#5b6474;
+    --line:#e2e6ee;
+    --bg:#f4f6fb;
+    --card:#ffffff;
+    --radius:16px;
+    --shadow:0 8px 24px rgba(27,42,74,.08);
+    --shadow-lg:0 16px 40px rgba(27,42,74,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit;text-decoration:none}
+  ul{list-style:none}
+  .wrap{width:min(1180px,92vw);margin:0 auto}
+  .btn{
+    display:inline-flex;align-items:center;gap:.4em;cursor:pointer;border:0;
+    font:inherit;font-weight:600;padding:.72em 1.5em;border-radius:999px;
+    background:var(--amber);color:#20242e;transition:transform .2s,box-shadow .2s,background .2s;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(232,163,61,.35)}
+  .btn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+  .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+  .btn.ghost:hover{background:rgba(255,255,255,.14);box-shadow:none}
+  .btn.small{padding:.5em 1.1em;font-size:.9rem}
+
+  /* header */
+  header.site{
+    position:sticky;top:0;z-index:60;
+    background:rgba(27,42,74,.96);backdrop-filter:blur(10px);
+    color:#fff;border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .navbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+  .logo{display:flex;align-items:center;gap:.55rem;font-size:1.3rem;font-weight:800;letter-spacing:.04em}
+  .logo .dot{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--amber),#f0c578);
+    display:grid;place-items:center;color:#1b2a4a;font-size:1rem;flex:0 0 auto}
+  nav.main ul{display:flex;gap:1.35rem;align-items:center}
+  nav.main a{font-size:.94rem;opacity:.85;position:relative;padding:.25rem 0;transition:opacity .2s}
+  nav.main a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--amber);transition:width .25s}
+  nav.main a:hover,nav.main a:focus-visible{opacity:1}
+  nav.main a:hover::after,nav.main a:focus-visible::after{width:100%}
+  .nav-toggle{display:none;background:transparent;border:1.5px solid rgba(255,255,255,.5);color:#fff;
+    border-radius:10px;padding:.4rem .7rem;font-size:1.05rem;cursor:pointer}
+  .nav-toggle:focus-visible{outline:3px solid var(--amber)}
+
+  /* hero */
+  .hero{
+    position:relative;color:#fff;overflow:hidden;
+    background:linear-gradient(120deg,#141f38 0%,#1b2a4a 45%,#24405f 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(600px 300px at 85% 15%,rgba(232,163,61,.28),transparent 70%),
+      radial-gradient(500px 320px at 8% 90%,rgba(47,111,107,.4),transparent 70%);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;
+    align-items:center;padding:4.5rem 0 5rem}
+  .hero h1{font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.25;letter-spacing:.01em;margin-bottom:1rem}
+  .hero h1 em{font-style:normal;color:var(--amber-soft)}
+  .hero p.lead{font-size:clamp(1rem,1.6vw,1.12rem);color:#dbe3f2;max-width:36em;margin-bottom:1.8rem}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
+  .hero-tags span{font-size:.85rem;padding:.3em .9em;border-radius:999px;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.9rem}
+  .hero-art{position:relative}
+  .hero-art img{border-radius:22px;box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.18)}
+  .hero-badge{
+    position:absolute;bottom:-18px;left:-14px;background:#fff;color:var(--navy);
+    border-radius:14px;padding:.7rem 1rem;box-shadow:var(--shadow-lg);font-size:.85rem;font-weight:600;
+    display:flex;align-items:center;gap:.55rem;
+  }
+  .hero-badge b{font-size:1.15rem;color:var(--teal)}
+
+  /* section base */
+  section{padding:4.2rem 0}
+  .sec-head{max-width:50rem;margin-bottom:2.4rem}
+  .sec-head .kicker{display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:.18em;
+    color:var(--teal);text-transform:uppercase;margin-bottom:.55rem}
+  .sec-head h2{font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.35;color:var(--navy)}
+  .sec-head p{color:var(--gray);margin-top:.7rem}
+
+  /* intro */
+  .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center}
+  .intro-grid img{border-radius:var(--radius);box-shadow:var(--shadow)}
+  .intro-text h3{color:var(--navy);font-size:1.2rem;margin:1.2rem 0 .4rem}
+  .intro-text h3:first-of-type{margin-top:0}
+  .intro-text p{color:var(--gray)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.8rem}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1rem .8rem;text-align:center;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:1.5rem;color:var(--teal);line-height:1.2}
+  .stat span{font-size:.82rem;color:var(--gray)}
+
+  /* cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;
+    display:flex;flex-direction:column;
+  }
+  .card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+  .card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+  .card-body{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+  .card-body h3{font-size:1.08rem;color:var(--navy)}
+  .card-body p{font-size:.92rem;color:var(--gray)}
+  .card-meta{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:auto;padding-top:.6rem}
+  .tag{font-size:.75rem;padding:.18em .7em;border-radius:999px;background:#eef1f8;color:var(--navy-2);border:1px solid var(--line)}
+  .tag.amber{background:#fdf1dc;color:#8a5a12;border-color:#f3d9ac}
+
+  /* feature list */
+  .feature{background:linear-gradient(180deg,#fff, #f7f9fd)}
+  .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem}
+  .feat{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.5rem 1.3rem;box-shadow:var(--shadow);transition:transform .25s,border-color .25s;
+  }
+  .feat:hover{transform:translateY(-5px);border-color:var(--amber)}
+  .feat .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--navy),var(--navy-2));color:var(--amber);font-weight:800;margin-bottom:.9rem}
+  .feat h3{font-size:1.02rem;color:var(--navy);margin-bottom:.35rem}
+  .feat p{font-size:.9rem;color:var(--gray)}
+
+  /* film list + filter */
+  .films{background:#eef2f9}
+  .filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem}
+  .chip{
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:.42em 1.05em;
+    font:inherit;font-size:.88rem;cursor:pointer;color:var(--gray);transition:all .2s;
+  }
+  .chip:hover{border-color:var(--amber);color:var(--navy)}
+  .chip:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .film-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .film{
+    background:#fff;border-radius:var(--radius);border:1px solid var(--line);
+    box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .25s,box-shadow .25s,opacity .3s;
+  }
+  .film:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+  .film.hide{display:none}
+  .film .poster{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .film .fbody{padding:1.1rem 1.2rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+  .film h3{font-size:1.02rem;color:var(--navy)}
+  .film p{font-size:.9rem;color:var(--gray);flex:1}
+  .film .row{display:flex;justify-content:space-between;align-items:center;padding-top:.5rem;border-top:1px dashed var(--line)}
+  .like-btn{
+    background:transparent;border:1px solid var(--line);border-radius:999px;cursor:pointer;
+    padding:.3em .85em;font:inherit;font-size:.82rem;color:var(--gray);display:inline-flex;gap:.35em;align-items:center;
+    transition:all .2s;
+  }
+  .like-btn:hover{border-color:var(--amber);color:#8a5a12}
+  .like-btn.on{background:#fdf1dc;border-color:var(--amber);color:#8a5a12;font-weight:700}
+  .like-btn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  .empty-tip{display:none;text-align:center;color:var(--gray);padding:2rem 0;font-size:.95rem}
+  .empty-tip.show{display:block}
+
+  /* voices / quotes */
+  .voices{background:#fff}
+  .voice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .voice{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;
+    display:flex;flex-direction:column;gap:.9rem;transition:transform .25s}
+  .voice:hover{transform:translateY(-4px)}
+  .voice p{font-size:.94rem;color:#3a4356}
+  .voice .who{display:flex;align-items:center;gap:.75rem;margin-top:auto}
+  .voice .who img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+  .voice .who b{display:block;font-size:.92rem;color:var(--navy)}
+  .voice .who span{font-size:.8rem;color:var(--gray)}
+
+  /* faq */
+  .faq-wrap{max-width:54rem}
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;overflow:hidden;
+    transition:box-shadow .2s,border-color .2s}
+  .faq-item[open]{box-shadow:var(--shadow);border-color:var(--amber)}
+  .faq-item summary{
+    cursor:pointer;padding:1rem 1.2rem;font-weight:600;color:var(--navy);list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.98rem;
+  }
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{content:"+";font-size:1.35rem;color:var(--amber);line-height:1;transition:transform .25s}
+  .faq-item[open] summary::after{transform:rotate(45deg)}
+  .faq-item summary:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+  .faq-item .ans{padding:0 1.2rem 1.15rem;color:var(--gray);font-size:.93rem}
+
+  /* contact */
+  .contact{background:linear-gradient(120deg,var(--navy),#22406b);color:#fff}
+  .contact-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.6rem;align-items:start}
+  .contact h2{font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:.8rem}
+  .contact p{color:#d7e0f0}
+  .contact-list{margin-top:1.5rem;display:grid;gap:.7rem}
+  .contact-list li{display:flex;gap:.7rem;align-items:flex-start;font-size:.94rem;color:#e3e9f6}
+  .contact-list .k{color:var(--amber-soft);font-weight:700;flex:0 0 auto}
+  .form-card{background:#fff;color:var(--ink);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow-lg)}
+  .form-card h3{color:var(--navy);font-size:1.1rem;margin-bottom:1rem}
+  .field{margin-bottom:.9rem}
+  .field label{display:block;font-size:.85rem;color:var(--gray);margin-bottom:.3rem}
+  .field input,.field textarea{
+    width:100%;font:inherit;font-size:.92rem;padding:.62em .8em;border:1px solid var(--line);
+    border-radius:10px;background:#fbfcfe;color:var(--ink);transition:border-color .2s,box-shadow .2s;
+  }
+  .field textarea{resize:vertical;min-height:88px}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(47,111,107,.16)}
+  .form-note{font-size:.8rem;color:var(--gray);margin-top:.6rem}
+
+  /* footer */
+  footer.site{background:#111a2c;color:#b9c4d8;padding:3rem 0 1.6rem;font-size:.9rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2rem}
+  .foot-grid h4{color:#fff;font-size:.95rem;margin-bottom:.8rem}
+  .foot-grid li{margin-bottom:.45rem}
+  .foot-grid a:hover{color:var(--amber)}
+  .foot-brand .logo{margin-bottom:.7rem;font-size:1.15rem}
+  .foot-brand p{color:#8e9bb3;max-width:24rem}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.2rem;padding-top:1.2rem;
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;color:#7d8aa1;font-size:.82rem}
+
+  /* toast & back-to-top */
+  .toast{
+    position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+    background:var(--navy);color:#fff;padding:.75em 1.4em;border-radius:999px;
+    font-size:.9rem;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;
+    transition:opacity .3s,transform .3s;z-index:90;max-width:88vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  #toTop{
+    position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+    background:var(--amber);color:#20242e;border:0;font-size:1.15rem;cursor:pointer;
+    box-shadow:var(--shadow-lg);display:grid;place-items:center;opacity:0;pointer-events:none;
+    transition:opacity .3s,transform .2s;z-index:80;
+  }
+  #toTop.show{opacity:1;pointer-events:auto}
+  #toTop:hover{transform:translateY(-3px)}
+  #toTop:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+  /* responsive */
+  @media (max-width:1024px){
+    .hero-inner{grid-template-columns:1fr;gap:2rem;padding:3.4rem 0 3.8rem}
+    .hero-art{max-width:560px}
+    .cards,.film-grid,.voice-grid{grid-template-columns:repeat(2,1fr)}
+    .feature-grid{grid-template-columns:repeat(2,1fr)}
+    .intro-grid,.contact-grid{grid-template-columns:1fr;gap:2rem}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:768px){
+    nav.main{
+      position:absolute;left:0;right:0;top:100%;background:var(--navy);
+      border-top:1px solid rgba(255,255,255,.1);
+      max-height:0;overflow:hidden;transition:max-height .35s ease;
+    }
+    nav.main.open{max-height:22rem}
+    nav.main ul{flex-direction:column;align-items:stretch;gap:0;padding:.4rem 0}
+    nav.main li{border-bottom:1px solid rgba(255,255,255,.07)}
+    nav.main a{display:block;padding:.85rem 1.4rem;font-size:.95rem}
+    nav.main a::after{display:none}
+    .nav-toggle{display:block}
+    section{padding:3rem 0}
+    .cards,.film-grid,.voice-grid,.feature-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr;gap:1.6rem}
+    .hero-badge{position:static;margin-top:1rem;width:fit-content}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap navbar">
+    <a href="#top" class="logo" aria-label="米米影院 首页">
+      <span class="dot" aria-hidden="true">米</span>米米影院
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">品牌介绍</a></li>
+        <li><a href="#spaces">影厅空间</a></li>
+        <li><a href="#films">片单推荐</a></li>
+        <li><a href="#service">服务特色</a></li>
+        <li><a href="#voices">影迷口碑</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">预约咨询</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div>
+        <h1 id="hero-title">米米影院，把<em>沉浸式观影</em>搬进你的生活</h1>
+        <p class="lead">米米影院专注私人影院主题空间与家庭影音定制，从声学布局、屏幕尺寸到座椅高度，逐项打磨。我们相信看电影不只是一块屏幕，而是一段被认真对待的时光。</p>
+        <div class="hero-tags" aria-label="米米影院关键词">
+          <span>私人影院</span><span>沉浸式观影</span><span>家庭影音定制</span><span>专属片单</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">预约体验</a>
+          <a class="btn ghost" href="#films">看看本周片单</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80"
+             alt="米米影院主题影厅内的沉浸式大屏幕与柔和氛围灯光" loading="eager" width="900" height="600">
+        <div class="hero-badge"><b>12</b> 间主题影厅 · 独立片单</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Brand Story</span>
+        <h2 id="about-title">米米影院：为懂电影的人，留一间安静的放映室</h2>
+        <p>从一间不足四十平方米的试映间开始，米米影院走过了七个年头。我们始终把“看得舒服”放在“看得热闹”之前，让每一次落座都有明确的空间逻辑。</p>
+      </div>
+      <div class="intro-grid">
+        <div class="intro-text">
+          <h3>以空间设计为起点</h3>
+          <p>米米影院的每间影厅都从房间比例出发：银幕宽度与观看距离保持合适视角，侧墙做适度吸声，地毯与软包控制反射。观影者坐下时，视线中心自然落在画面中段，不需要刻意抬头或低头。</p>
+          <h3>以内容策展为核心</h3>
+          <p>我们不是把院线新片简单搬进来。米米影院的片单由影迷编辑团队维护，按主题、年代、导演线索重新编排，一个月更新一次，让私人影院的夜晚有连续的话题，而不是一次性的消费。</p>
+          <h3>以长期陪伴为目标</h3>
+          <p>家庭影音定制交付之后，米米影院会保留一份空间档案：设备型号、校准参数、座椅位置与片源偏好。未来升级设备或调整布局时，都能从这份档案出发，减少重复投入。</p>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=80"
+               alt="米米影院影音顾问在放映室调试投影与环绕声音响" loading="lazy" width="900" height="640">
+          <div class="stats" aria-label="米米影院概况数据">
+            <div class="stat"><b>7年</b><span>空间设计经验</span></div>
+            <div class="stat"><b>12间</b><span>主题影厅</span></div>
+            <div class="stat"><b>3800+</b><span>影迷会员</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPACES -->
+  <section id="spaces" class="feature" aria-labelledby="spaces-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Space</span>
+        <h2 id="spaces-title">米米影院的四类主题空间</h2>
+        <p>不同人数、不同情绪，对应不同的观影空间。米米影院把选择权交给影迷，也把细节留在自己手里。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?auto=format&fit=crop&w=800&q=80"
+               alt="米米影院双人胶囊影厅内并排的宽体座椅与暗调灯光" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <h3>双人胶囊厅</h3>
+            <p>为两个人准备的安静角落。宽体座椅可后仰，银幕略低于视线中线，适合不被打扰的长片连映。</p>
+            <div class="card-meta"><span class="tag">2人</span><span class="tag">约18㎡</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80"
+               alt="米米影院家庭影音厅的阶梯式沙发与环绕声布局" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <h3>家庭影音厅</h3>
+            <p>四到六人的家庭空间，阶梯式座椅保证后排视线不被遮挡，儿童椅位与音量上限可单独设置。</p>
+            <div class="card-meta"><span class="tag">4-6人</span><span class="tag amber">亲子友好</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&w=800&q=80"
+               alt="米米影院沙龙厅内围合沙发与可调光环境照明" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <h3>影迷沙龙厅</h3>
+            <p>适合小型放映与观后交流，灯光可按场景分区调节，结束后能直接从观影模式切到讨论模式。</p>
+            <div class="card-meta"><span class="tag">8-12人</span><span class="tag">主题放映</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="feature-grid" style="margin-top:1.6rem">
+        <div class="feat"><div class="ico" aria-hidden="true">声</div><h3>声学处理</h3><p>吸声、扩散与低频控制按房间实测调整，避免忽大忽小的音量感受。</p></div>
+        <div class="feat"><div class="ico" aria-hidden="true">画</div><h3>画面校准</h3><p>亮度、对比与色温逐台校准，暗部细节保留，亮部不过曝。</p></div>
+        <div class="feat"><div class="ico" aria-hidden="true">座</div><h3>座椅工学</h3><p>座椅高度与倾角按观看距离计算，长时间观影腰背更轻松。</p></div>
+        <div class="feat"><div class="ico" aria-hidden="true">光</div><h3>灯光动线</h3><p>进场与散场走道保留低位引导光，观影中不干扰银幕画面。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILMS -->
+  <section id="films" class="films" aria-labelledby="films-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Playlist</span>
+        <h2 id="films-title">本周米米影院片单</h2>
+        <p>按主题筛选，看看哪一部适合今晚。点击标签切换，喜欢就点个赞，热度会实时变化。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="片单主题筛选">
+        <button class="chip on" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="sci" aria-pressed="false">科幻想象</button>
+        <button class="chip" data-filter="warm" aria-pressed="false">温情日常</button>
+        <button class="chip" data-filter="doc" aria-pressed="false">纪实影像</button>
+        <button class="chip" data-filter="classic" aria-pressed="false">经典重映</button>
+      </div>
+      <div class="film-grid" id="filmGrid">
+        <article class="film" data-cat="sci">
+          <img class="poster" src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=80"
+               alt="米米影院科幻想象主题放映的星轨视觉效果图" loading="lazy" width="800" height="450">
+          <div class="fbody">
+            <h3>深空回声</h3>
+            <p>一支深空探测小队在返航途中收到来自母星的迟到信号，关于时间与等待的选择题由此展开。</p>
+            <div class="tag amber">科幻想象</div>
+            <div class="row">
+              <button class="like-btn" data-like aria-label="为深空回声点赞"><span aria-hidden="true">♥</span> <span class="num">128</span></button>
+              <span class="tag">建议 2 人厅</span>
+            </div>
+          </div>
+        </article>
+        <article class="film" data-cat="warm">
+          <img class="poster" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80"
+               alt="米米影院温情日常主题影片中的城市黄昏街景" loading="lazy" width="800" height="450">
+          <div class="fbody">
+            <h3>晚饭之后</h3>
+            <p>一家小馆子的四个夜晚，四桌客人的闲谈拼成一座城市的体温。适合与家人一起慢慢看完。</p>
+            <div class="tag amber">温情日常</div>
+            <div class="row">
+              <button class="like-btn" data-like aria-label="为晚饭之后点赞"><span aria-hidden="true">♥</span> <span class="num">96</span></button>
+              <span class="tag">建议家庭厅</span>
+            </div>
+          </div>
+        </article>
+        <article class="film" data-cat="doc">
+          <img class="poster" src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80"
+               alt="米米影院纪实影像单元中的放映机与胶片卷" loading="lazy" width="800" height="450">
+          <div class="fbody">
+            <h3>一帧一帧</h3>
+            <p>跟拍三位电影修复师的工作日常，记录他们如何把一段模糊的影像还原成可被记住的清晰。</p>
+            <div class="tag amber">纪实影像</div>
+            <div class="row">
+              <button class="like-btn" data-like aria-label="为一帧一帧点赞"><span aria-hidden="true">♥</span> <span class="num">174</span></button>
+              <span class="tag">建议沙龙厅</span>
+            </div>
+          </div>
+        </article>
+        <article class="film" data-cat="classic">
+          <img class="poster" src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=800&q=80"
+               alt="米米影院经典重映单元的复古影院座椅与红色幕布" loading="lazy" width="800" height="450">
+          <div class="fbody">
+            <h3>旧日银幕</h3>
+            <p>经典重映单元，用修复版本重新放映一部关于小镇电影院的老片，适合第一次看的年轻观众。</p>
+            <div class="tag amber">经典重映</div>
+            <div class="row">
+              <button class="like-btn" data-like aria-label="为旧日银幕点赞"><span aria-hidden="true">♥</span> <span class="num">211</span></button>
+              <span class="tag">建议 2 人厅</span>
+            </div>
+          </div>
+        </article>
+        <article class="film" data-cat="sci">
+          <img class="poster" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80"
+               alt="米米影院科幻片单中的城市霓虹与夜色画面" loading="lazy" width="800" height="450">
+          <div class="fbody">
+            <h3>霓虹第七夜</h3>
+            <p>雨季城市里的一段追逐，镜头语言锋利，配乐层次分明，适合在环绕声厅感受声场变化。</p>
+            <div class="tag amber">科幻想象</div>
+            <div class="row">
+              <button class="like-btn" data-like aria-label="为霓虹第七夜点赞"><span aria-hidden="true">♥</span> <span class="num">143</span></button>
+              <span class="tag">建议沙龙厅</span>
+            </div>
+          </div>
+        </article>
+        <article class="film" data-cat="warm">
+          <img class="poster" src="https://images.unsplash.com/photo-1585647347483-22b66260dfff?auto=format&fit=crop&w=800&q=80"
+               alt="米米影院温情日常单元中温馨客厅与柔和灯光场景" loading="lazy" width="800" height="450">
+          <div class="fbody">
+            <h3>阳台上的夏天</h3>
+            <p>三代人共处一个夏天，冲突不大，情绪很足。米米影院为这部影片准备了更柔和的环境亮度。</p>
+            <div class="tag amber">温情日常</div>
+            <div class="row">
+              <button class="like-btn" data-like aria-label="为阳台上的夏天点赞"><span aria-hidden="true">♥</span> <span class="num">87</span></button>
+              <span class="tag">建议家庭厅</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">这个主题下暂时没有排片，换一个标签看看吧。</p>
+    </div>
+  </section>
+
+  <!-- SERVICE -->
+  <section id="service" aria-labelledby="service-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Service</span>
+        <h2 id="service-title">米米影院的服务细节</h2>
+        <p>一次完整的观影体验，往往由那些不被注意的小事决定。米米影院把这些小事写进了服务流程。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1574267432553-4b4628081c31?auto=format&fit=crop&w=800&q=80"
+               alt="米米影院影音顾问为家庭影音空间做声学测量" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <h3>上门勘测与方案</h3>
+            <p>先看房间，再谈设备。米米影院会测量层高、墙距与门窗位置，给出可落地的空间与声学建议。</p>
+            <div class="card-meta"><span class="tag">免费初测</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=800&q=80"
+               alt="米米影院工作人员在放映前校准投影亮度与色彩" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <h3>放映前校准</h3>
+            <p>每场放映前完成画面与音量检查，片源比例、字幕位置、环绕声平衡逐项确认。</p>
+            <div class="card-meta"><span class="tag amber">每场必检</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1585951237318-9ea5e175b891?auto=format&fit=crop&w=800&q=80"
+               alt="米米影院片单编辑在整理当月主题放映计划" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <h3>主题片单维护</h3>
+            <p>每月更新主题片单，附简短推荐语与观影顺序建议，会员可提前收到排片提醒。</p>
+            <div class="card-meta"><span class="tag">每月更新</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICES -->
+  <section id="voices" class="voices" aria-labelledby="voices-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Voices</span>
+        <h2 id="voices-title">影迷怎么说米米影院</h2>
+        <p>来自会员的真实使用场景，关于空间、片单与那些被照顾到的细节。</p>
+      </div>
+      <div class="voice-grid">
+        <div class="voice">
+          <p>“第一次来是陪朋友，第二次自己订了双人厅。米米影院的座椅角度很舒服，两小时片长下来脖子不酸。”</p>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80" alt="米米影院会员林芷的肖像" loading="lazy" width="100" height="100">
+            <div><b>林芷</b><span>会员 · 观影 2 年</span></div>
+          </div>
+        </div>
+        <div class="voice">
+          <p>“家里做了一套米米影院的家庭影音方案，孩子看动画时音量有上限设置，这点让我很放心。”</p>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="米米影院家庭影音客户周启的肖像" loading="lazy" width="100" height="100">
+            <div><b>周启</b><span>家庭影音客户</span></div>
+          </div>
+        </div>
+        <div class="voice">
+          <p>“最喜欢沙龙厅的主题放映，看完还能留下来聊半小时。米米影院的片单确实是用心排过的。”</p>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=100&q=80" alt="米米影院沙龙厅常客陈野的肖像" loading="lazy" width="100" height="100">
+            <div><b>陈野</b><span>沙龙厅常客</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faq-title">关于米米影院的常见问题</h2>
+        <p>点击问题展开答案。还有疑问，可以通过页面底部的预约表单留言。</p>
+      </div>
+
+      <details class="faq-item" open>
+        <summary>米米影院的影厅需要提前多久预约？</summary>
+        <div class="ans">平日建议提前一天预约，周末与节假日主题放映场次较紧，建议提前三到五天。预约时会确认影厅类型、人数与片单偏好，方便提前完成设备调试。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>可以自己带片源到米米影院播放吗？</summary>
+        <div class="ans">可以。支持常见的高清视频格式，到店前把文件交给工作人员做兼容性检查即可。若片源画幅比例特殊，我们会提前调整银幕遮幅与环境亮度，尽量还原创作意图。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>家庭影音定制的流程是怎样的？</summary>
+        <div class="ans">流程分为上门勘测、方案沟通、设备选型、施工与校准、交付回访五步。米米影院会在勘测后提供空间声学建议书，确认方案后再进入施工环节，避免返工。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>影厅内可以饮食吗？</summary>
+        <div class="ans">允许携带无强烈气味的饮品与轻食。沙龙厅提供小食台，家庭厅可提供儿童友好的简餐安排。具体以预约时的沟通为准。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>米米影院的会员权益包含什么？</summary>
+        <div class="ans">会员可提前收到月度片单与主题放映提醒，享受平日场次优先预约、年度设备检测与片源整理服务。会员权益按年度更新，不设复杂等级体系。</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 id="contact-title">预约米米影院的观影时光</h2>
+        <p>留下你的联系方式与想看的主题，我们会在一个工作日内回复。也可以直接到店，先看看影厅再决定。</p>
+        <ul class="contact-list">
+          <li><span class="k">地址</span><span>城市文化街区 17 号院落 2 层 · 米米影院</span></li>
+          <li><span class="k">时间</span><span>周一至周日 11:00 – 23:30，主题放映场次以排片为准</span></li>
+          <li><span class="k">电话</span><span>021-5566-8899</span></li>
+          <li><span class="k">邮箱</span><span>hello@mimicinema.example</span></li>
+        </ul>
+      </div>
+      <div class="form-card">
+        <h3>预约与咨询</h3>
+        <form id="bookingForm" novalidate>
+          <div class="field">
+            <label for="name">称呼</label>
+            <input id="name" name="name" type="text" placeholder="怎么称呼你" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="phone">联系方式</label>
+            <input id="phone" name="phone" type="tel" placeholder="手机号或邮箱" autocomplete="tel" required>
+          </div>
+          <div class="field">
+            <label for="msg">想看的主题或需求</label>
+            <textarea id="msg" name="msg" placeholder="例如：家庭影音厅，四口之家，想了解声学方案"></textarea>
+          </div>
+          <button type="submit" class="btn" style="width:100%;justify-content:center">提交预约</button>
+          <p class="form-note">提交后会显示确认提示，我们不会将你的信息用于其他用途。</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo"><span class="dot" aria-hidden="true">米</span>米米影院</div>
+        <p>米米影院专注私人影院主题空间与家庭影音定制，让沉浸式观影成为日常生活的一部分。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#about">品牌介绍</a></li>
+          <li><a href="#spaces">影厅空间</a></li>
+          <li><a href="#films">片单推荐</a></li>
+          <li><a href="#service">服务特色</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>更多内容</h4>
+        <ul>
+          <li><a href="#voices">影迷口碑</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">预约咨询</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系米米影院</h4>
+        <ul>
+          <li>城市文化街区 17 号院落 2 层</li>
+          <li>021-5566-8899</li>
+          <li>hello@mimicinema.example</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 米米影院 · 保留所有权利</span>
+      <span>私人影院 · 沉浸式观影 · 家庭影音定制</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到页面顶部" title="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  if(toggle && nav){
+    toggle.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.textContent = open ? '✕' : '☰';
+      toggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+    });
+    nav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A' && window.innerWidth <= 768){
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+        toggle.textContent = '☰';
+      }
+    });
+  }
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    if(!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 片单筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var films = document.querySelectorAll('#filmGrid .film');
+  var emptyTip = document.getElementById('emptyTip');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('on'); c.setAttribute('aria-pressed','false'); });
+      chip.classList.add('on');
+      chip.setAttribute('aria-pressed','true');
+      var f = chip.getAttribute('data-filter');
+      var visible = 0;
+      films.forEach(function(film){
+        var match = (f === 'all') || (film.getAttribute('data-cat') === f);
+        film.classList.toggle('hide', !match);
+        if(match) visible++;
+      });
+      if(emptyTip) emptyTip.classList.toggle('show', visible === 0);
+      toast('已筛选：' + chip.textContent + ' · ' + visible + ' 部影片');
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('[data-like]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var n = parseInt(numEl.textContent, 10) || 0;
+      var on = btn.classList.toggle('on');
+      numEl.textContent = on ? (n + 1) : Math.max(0, n - 1);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      toast(on ? '已点赞，热度 +1' : '已取消点赞');
+    });
+  });
+
+  /* 预约表单反馈 */
+  var form = document.getElementById('bookingForm');
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = form.querySelector('#name');
+      var phone = form.querySelector('#phone');
+      if(!name.value.trim()){
+        toast('请先填写称呼');
+        name.focus();
+        return;
+      }
+      if(!phone.value.trim()){
+        toast('请填写联系方式，方便我们回复');
+        phone.focus();
+        return;
+      }
+      toast('预约已提交，米米影院将在一个工作日内回复 ' + name.value.trim() + '。');
+      form.reset();
+    });
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  function onScroll(){
+    if(window.scrollY > 500){
+      toTop.classList.add('show');
+    }else{
+      toTop.classList.remove('show');
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+</html>
